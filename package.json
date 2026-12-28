@@ -1,0 +1,24 @@
+{
+  "name": "sichuan-mahjong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "线上四川麻将多地区亲友房（血战到底 / 血流成河 / 川南红中癞子 / 三人两房卡心五 / 倒倒胡）",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c cyan,green \"npm --workspace=@scmj/server run dev\" \"npm --workspace=@scmj/client run dev\"",
+    "dev:server": "npm --workspace=@scmj/server run dev",
+    "dev:client": "npm --workspace=@scmj/client run dev",
+    "build": "npm --workspace=@scmj/client run build && npm --workspace=@scmj/server run build",
+    "start": "npm --workspace=@scmj/server run start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p packages/shared/tsconfig.json && tsc --noEmit -p packages/server/tsconfig.json && tsc --noEmit -p packages/client/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

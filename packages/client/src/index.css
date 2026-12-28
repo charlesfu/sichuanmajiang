@@ -1,0 +1,392 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-calligraphy {
+  font-family: 'STKaiti', 'KaiTi', 'STZhongsong', 'FangSong', 'SimSun', serif;
+}
+
+/* ===========================
+   三大桌布与牌背配色变量
+   =========================== */
+[data-skin='jade'],
+:root {
+  --felt-center: #1e7f5f;
+  --felt-mid: #10553e;
+  --felt-edge: #06281c;
+  --tile-back-top: #1db954;
+  --tile-back-mid: #14843d;
+  --tile-back-deep: #0a4d22;
+}
+
+[data-skin='sapphire'] {
+  --felt-center: #1d6b87;
+  --felt-mid: #10465c;
+  --felt-edge: #07212e;
+  --tile-back-top: #0ea5e9;
+  --tile-back-mid: #0369a1;
+  --tile-back-deep: #0c4a6e;
+}
+
+[data-skin='cinnabar'] {
+  --felt-center: #6e261d;
+  --felt-mid: #471610;
+  --felt-edge: #210805;
+  --tile-back-top: #dc2626;
+  --tile-back-mid: #991b1b;
+  --tile-back-deep: #5c0d0d;
+}
+
+/* 宋韵竹院风格下：若是默认翡翠桌布，呈现更温润明亮的汝窑天青竹绿日间质感 */
+[data-ui-style='songyun'][data-skin='jade'] {
+  --felt-center: #358c76;
+  --felt-mid: #256b59;
+  --felt-edge: #154539;
+}
+
+/* 现代琉璃风格下：默认翡翠桌布带深邃微光青碧质感 */
+[data-ui-style='modern'][data-skin='jade'] {
+  --felt-center: #135e59;
+  --felt-mid: #0c3b3c;
+  --felt-edge: #061c21;
+}
+
+.felt-table-bg {
+  background-color: var(--felt-mid);
+  background-image:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 248, 225, 0.1) 0%, transparent 58%),
+    radial-gradient(ellipse at center, var(--felt-center) 0%, var(--felt-mid) 56%, var(--felt-edge) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.62);
+  transition: background-color 0.35s ease;
+}
+
+/* ===========================
+   风格 1: 国潮茶馆 (红木鎏金)
+   =========================== */
+.mahogany-table-rim {
+  border: 10px solid #2b130b;
+  box-shadow:
+    inset 0 0 0 2px #c8963e,
+    inset 0 0 38px rgba(0, 0, 0, 0.72),
+    0 0 0 1px #4f2618;
+}
+
+.guochao-card {
+  background: linear-gradient(165deg, rgba(24, 21, 18, 0.91) 0%, rgba(12, 18, 15, 0.94) 100%);
+  border: 1px solid rgba(232, 185, 84, 0.36);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(253, 230, 138, 0.22);
+}
+
+.guochao-gold-btn {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 52%, #d97706 100%);
+  color: #1c1008;
+  border: 1px solid #fef3c7;
+  box-shadow:
+    0 4px 0 #92400e,
+    0 8px 20px rgba(245, 158, 11, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transition: all 0.14s ease;
+}
+.guochao-gold-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.guochao-gold-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #92400e;
+}
+
+/* ===========================
+   风格 2: 宋韵竹院 (宣纸浅竹亮色)
+   =========================== */
+.bamboo-table-rim {
+  border: 10px solid #b58d58;
+  box-shadow:
+    inset 0 0 0 2.5px #efe0c2,
+    inset 0 0 28px rgba(10, 35, 28, 0.42),
+    0 0 0 1px #8c6738;
+}
+
+.songyun-card {
+  background: linear-gradient(165deg, rgba(250, 246, 236, 0.96) 0%, rgba(241, 234, 218, 0.96) 100%);
+  border: 1.5px solid #c6b28e;
+  box-shadow:
+    0 18px 44px rgba(8, 32, 26, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.songyun-jade-btn {
+  background: linear-gradient(180deg, #14b8a6 0%, #0d9488 55%, #0f766e 100%);
+  color: #ffffff;
+  border: 1px solid #99f6e4;
+  box-shadow:
+    0 4px 0 #115e59,
+    0 8px 18px rgba(13, 148, 136, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: all 0.14s ease;
+}
+.songyun-jade-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.songyun-jade-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #115e59;
+}
+
+/* ===========================
+   风格 3: 现代琉璃 (极简毛玻璃电竞)
+   =========================== */
+.modern-table-rim {
+  border: 10px solid #0f172a;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(34, 211, 238, 0.45),
+    inset 0 0 42px rgba(2, 6, 23, 0.8),
+    0 0 0 1px #1e293b;
+}
+
+.modern-glass-card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.82) 0%, rgba(9, 14, 28, 0.88) 100%);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow:
+    0 22px 52px rgba(2, 6, 23, 0.7),
+    inset 0 1px 0 rgba(186, 230, 253, 0.18);
+}
+
+.modern-cyber-btn {
+  background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 50%, #818cf8 100%);
+  color: #020617;
+  border: 1px solid #bae6fd;
+  box-shadow:
+    0 4px 0 #0369a1,
+    0 8px 22px rgba(34, 211, 238, 0.35);
+  transition: all 0.14s ease;
+}
+.modern-cyber-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+.modern-cyber-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0369a1;
+}
+
+@media (min-width: 640px) {
+  .mahogany-table-rim,
+  .bamboo-table-rim,
+  .modern-table-rim {
+    border-width: 14px;
+  }
+}
+
+/* 精雕羊脂白玉 2.5D 立牌 */
+.mj-tile-3d {
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf3 65%, #f1e7d3 100%);
+  box-shadow:
+    0 3px 0 #d6c5a5,
+    0 6px 0 var(--tile-back-mid),
+    0 9px 14px rgba(0, 0, 0, 0.52),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(161, 136, 98, 0.25);
+  transition: transform 0.15s cubic-bezier(0.2, 0.85, 0.25, 1), box-shadow 0.15s ease;
+}
+
+.mj-tile-3d:hover {
+  transform: translateY(-5px);
+}
+
+.mj-tile-3d-selected {
+  transform: translateY(-16px) !important;
+  box-shadow:
+    0 4px 0 #d6c5a5,
+    0 8px 0 var(--tile-back-mid),
+    0 20px 26px rgba(0, 0, 0, 0.65),
+    0 0 0 2.5px #fbbf24,
+    0 0 18px rgba(251, 191, 36, 0.65) !important;
+}
+
+.mj-tile-flat {
+  background: linear-gradient(180deg, #ffffff 0%, #faf5e8 78%, #eadec8 100%);
+  box-shadow:
+    0 2px 0 #cfc0a3,
+    0 4px 0 var(--tile-back-mid),
+    0 5px 8px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mj-tile-back {
+  background: linear-gradient(155deg, var(--tile-back-top) 0%, var(--tile-back-mid) 62%, var(--tile-back-deep) 100%);
+  box-shadow:
+    0 3px 0 var(--tile-back-deep),
+    0 5px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.mj-side-tile-left {
+  background: linear-gradient(90deg, var(--tile-back-top) 0%, var(--tile-back-mid) 66%, #f5ebd8 67%, #dfd2b7 100%);
+  box-shadow:
+    0 3px 0 var(--tile-back-deep),
+    2px 4px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mj-side-tile-right {
+  background: linear-gradient(270deg, var(--tile-back-top) 0%, var(--tile-back-mid) 66%, #f5ebd8 67%, #dfd2b7 100%);
+  box-shadow:
+    0 3px 0 var(--tile-back-deep),
+    -2px 4px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 拨号键盘按键（适配深浅风格） */
+.keypad-btn-dark {
+  background: linear-gradient(180deg, #2c2723 0%, #1c1815 100%);
+  border: 1px solid rgba(232, 185, 84, 0.28);
+  color: #fef3c7;
+  box-shadow: 0 3px 0 #0c0a09, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.1s ease;
+}
+.keypad-btn-dark:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  background: linear-gradient(180deg, #38312b 0%, #241f1b 100%);
+}
+.keypad-btn-dark:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0c0a09;
+}
+
+.keypad-btn-light {
+  background: linear-gradient(180deg, #ffffff 0%, #f5efe2 100%);
+  border: 1px solid #cbb896;
+  color: #1c1917;
+  box-shadow: 0 3px 0 #bfac8b, inset 0 1px 0 #ffffff;
+  transition: all 0.1s ease;
+}
+.keypad-btn-light:hover {
+  border-color: #0d9488;
+  background: linear-gradient(180deg, #ffffff 0%, #e6f7f4 100%);
+}
+.keypad-btn-light:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #bfac8b;
+}
+
+.keypad-btn-modern {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #e0f2fe;
+  box-shadow: 0 3px 0 #020617, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.1s ease;
+}
+.keypad-btn-modern:hover {
+  border-color: rgba(34, 211, 238, 0.75);
+  background: linear-gradient(180deg, rgba(30, 58, 88, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+}
+.keypad-btn-modern:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #020617;
+}
+
+@keyframes sealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-14deg);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(0.92) rotate(3deg);
+  }
+  42% {
+    transform: scale(1.06) rotate(-1deg);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08) translateY(-12px);
+  }
+}
+
+.animate-seal-stamp {
+  animation: sealStamp 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes windLeaf {
+  0% {
+    opacity: 0;
+    transform: translate(-36px, 12px) rotate(0deg) scale(0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(52px, -28px) rotate(220deg) scale(1.1);
+  }
+}
+
+.animate-wind-leaf {
+  animation: windLeaf 1.3s ease-out forwards;
+}
+
+@keyframes rainDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+
+.animate-rain-drop {
+  animation: rainDrop 1.1s linear forwards;
+}
+
+@keyframes pointerBounce {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -5px);
+  }
+}
+
+.animate-pointer-bounce {
+  animation: pointerBounce 0.9s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,13 @@
+services:
+  sichuan-mahjong:
+    build: .
+    container_name: sichuan-mahjong
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATA_DIR=/app/.data
+    volumes:
+      - ./mahjong-data:/app/.data
